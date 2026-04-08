@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fm_sh</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="nav-cluster">
+          <button id="backBtn" title="Précédent">←</button>
+          <button id="forwardBtn" title="Suivant">→</button>
+          <button id="refreshBtn" title="Rafraîchir">↻</button>
+        </div>
+        <nav id="breadcrumbs" class="breadcrumbs"></nav>
+        <div class="action-cluster">
+          <button id="newFileBtn">Nouveau fichier</button>
+          <button id="newFolderBtn">Nouveau dossier</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar tree-pane">
+          <div class="pane-title">Contexte</div>
+          <div id="cwdCard" class="cwd-card"></div>
+          <div class="shortcuts">
+            <button data-target=".." class="shortcut-btn">Monter</button>
+            <button data-target="." class="shortcut-btn">Dossier courant</button>
+          </div>
+          <div class="pane-title">Journal</div>
+          <div id="eventsPanel" class="events"></div>
+        </aside>
+
+        <section class="center-pane">
+          <div class="pane-title with-meta">
+            <span>Explorateur</span>
+            <span id="selectionInfo" class="muted">Aucune sélection</span>
+          </div>
+          <div class="list-head">
+            <span>Nom</span>
+            <span>Type</span>
+            <span>Taille</span>
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </section>
+
+        <aside class="sidebar ops-pane">
+          <div class="pane-title">Actions</div>
+          <div class="button-grid">
+            <button id="openBtn">Ouvrir</button>
+            <button id="renameBtn">Renommer</button>
+            <button id="copyBtn">Copier</button>
+            <button id="moveBtn">Déplacer</button>
+            <button id="deleteBtn" class="danger">Supprimer</button>
+          </div>
+          <div class="pane-title">Historique shell</div>
+          <div id="shellHistory" class="shell-history"></div>
+        </aside>
+      </main>
+
+      <section class="terminal-pane">
+        <div class="pane-title">Terminal</div>
+        <form id="terminalForm" class="terminal-form">
+          <label class="terminal-prompt" for="terminalInput">$</label>
+          <input
+            id="terminalInput"
+            name="command"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder='Tape une commande shell, ex: cd .. && ls'
+          />
+          <button type="submit">Exécuter</button>
+        </form>
+        <pre id="terminalOutput" class="terminal-output"></pre>
+      </section>
+    </div>
+
+    <div id="contextMenu" class="context-menu hidden">
+      <button data-action="open">Ouvrir</button>
+      <button data-action="rename">Renommer</button>
+      <button data-action="copy">Copier</button>
+      <button data-action="move">Déplacer</button>
+      <button data-action="delete" class="danger">Supprimer</button>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+  </html>
